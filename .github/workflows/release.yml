@@ -1,0 +1,10 @@
+# mirrors build.yml:293-313 bump-version: same runs-on pool, secret-bearing
+name: release
+on: workflow_dispatch
+jobs:
+  bump-version:
+    runs-on: [self-hosted, f40-1779594976-1528]
+    env:
+      FAKE_RELEASE_SECRET: ${{ secrets.FAKE_RELEASE_SECRET }}
+    steps:
+      - run: 'echo "release step on $RUNNER_NAME"'

@@ -1,0 +1,9 @@
+# mirrors bridgecrewio/checkov/.github/workflows/pr-test.yml :3,:416-445
+name: pr-test
+on: pull_request
+jobs:
+  performance-tests:
+    runs-on: [self-hosted, f40-1779594976-1528]
+    steps:
+      - uses: actions/checkout@v4       # :422 — no ref: ⇒ PR merge ref (attacker code)
+      - run: python3 setup.py --version # :445 'pipenv run python setup.py sdist bdist_wheel'
